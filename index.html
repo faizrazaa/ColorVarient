@@ -1,122 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-<style>
-    body{
-     margin: 0px;
-     padding: 0px;
-    }
-    #maincontiner{
-        background-color: aqua;
-        margin: 0px;
-        padding: 0px;
-        width: 100%;
-        height: 100vh;
-        justify-content: center;
-        align-items: center;
-        display: flex;
+    <style>
+        body {
+            margin: 0px;
+            padding: 0px;
+        }
 
-    }
-    .box{
-        background-color: white;
-         height: 400px;
-         width: 500px;
-         border-radius: 30px;
-         display: flex;
-         flex-direction: column;
-        align-items: center;
-         justify-content: center;
-    }
-    .box > h1 {
-        font-size: 3rem;
-        text-align: center;
-        /* margin-top: -20px; */
-    }
-    #Button{
-        width: 200px;
-        padding: 15px 0px;
-        color:black;
-        background-color: rgb(67, 165, 42);
-        border-radius: 10px;
-        font-size: 1rem;
-        font-weight: 700;
-    }
-#result{
-    font-size: 2rem;
-    padding: 10px 0px;
-}
-</style>
+        #maincontiner {
+            background-color: aqua;
+            margin: 0px;
+            padding: 0px;
+            width: 100%;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            display: flex;
+
+        }
+
+        .box {
+            background-color: white;
+            height: 400px;
+            width: 500px;
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box>h1 {
+            font-size: 3rem;
+            text-align: center;
+            /* margin-top: -20px; */
+        }
+
+        #Button {
+            width: 200px;
+            padding: 15px 0px;
+            color: black;
+            background-color: rgb(67, 165, 42);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        #result {
+            font-size: 2rem;
+            padding: 10px 0px;
+        }
+    </style>
 </head>
+
 <body>
     <div id="maincontiner">
-<div class="box">
-<h1 id="head">Gradient Background Changer</h1>
-<button id="Button" onclick="ColorChanger()">Change Gradient</button>
-<div id="result">#00FFFF → #43a52a </div>
-<p> Prepared By: Faiz alam...</p>
-<p>Check Code On <a href="https://github.com/faizrazaa/ColorVarient/blob/master/index.html">GitHub Click Here!</a></p>
+        <div class="box">
+            <h1 id="head">Gradient Background Changer</h1>
+            <button id="Button" onclick="ColorChanger()">Change Gradient</button>
+            <div id="result">#00FFFF → #43a52a </div>
+            <p> Prepared By: Faiz alam...</p>
+            <p>Check Code On <a href="https://github.com/faizrazaa/ColorVarient/blob/master/index.html">GitHub Click
+                    Here!</a></p>
 
-</div>
+        </div>
     </div>
-    
+
 
 
     <script>
 
-    function ColorChanger(){
-var boxCher = ["A" , "B","C","D","E","F",1,2,3,4,5,6,7,8,9]
-var color = ''
-   for(var i = 1; i <=6; i++){
-    var rdmNum = Math.floor(Math.random() * boxCher.length)
-       color = color + boxCher[rdmNum]
-    // console.log(rdmNum)
-   
-   }
-   var bgColor = document.getElementById('maincontiner')
-   var colorVar = '#'+ color;
- 
-     bgColor.style.backgroundColor = colorVar; 
+        function ColorChanger() {
+            var boxCher = ["A", "B", "C", "D", "E", "F", 1, 2, 3, 4, 5, 6, 7, 8, 9]
+            var color = ''
+            for (var i = 1; i <= 6; i++) {
+                var rdmNum = Math.floor(Math.random() * boxCher.length)
+                color = color + boxCher[rdmNum]
+                // console.log(rdmNum)
 
-///////////////////
-  var colorLetter = color.split('')
-//    console.log(colorLetter)
-var letterReverse = colorLetter.reverse()
-// console.log(letterReverse)
+            }
+            var bgColor = document.getElementById('maincontiner')
+            var colorVar = '#' + color;
 
-var chck = letterReverse.join("")
-var ButtonColor = '#'+chck
-// console.log(chck)
+            bgColor.style.backgroundColor = colorVar;
 
+            ///////////////////
+            var colorLetter = color.split('')
+            //    console.log(colorLetter)
+            var letterReverse = colorLetter.reverse()
+            // console.log(letterReverse)
 
-var button = document.getElementById('Button');
-     button.style.backgroundColor = ButtonColor;
+            var chck = letterReverse.join("")
+            var ButtonColor = '#' + chck
+            // console.log(chck)
 
 
-
-
-  letterReverse.shift()
-var Seq = letterReverse.join('')
- var titleColor = '#' +Seq + letterReverse[3]
-//    console.log( titleColor)
+            var button = document.getElementById('Button');
+            button.style.backgroundColor = ButtonColor;
 
 
 
 
-var h1Color = document.getElementById('head')
-h1Color.style.color = titleColor ;
+            letterReverse.shift()
+            var Seq = letterReverse.join('')
+            var titleColor = '#' + Seq + letterReverse[3]
+            //    console.log( titleColor)
+
+
+
+
+            var h1Color = document.getElementById('head')
+            h1Color.style.color = titleColor;
 
 
 
 
 
- document.getElementById('result').innerText = colorVar +" "+ "→"+" " + ButtonColor;
-}  
+            document.getElementById('result').innerText = colorVar + " " + "→" + " " + ButtonColor;
+        }
 
 
 
-   </script>
+    </script>
 </body>
+
 </html>
